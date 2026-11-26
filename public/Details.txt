@@ -1,0 +1,11 @@
+Brand/Pink-500      #ff0ab5
+
+Brand/Blue-600      #003DCC
+
+Neutral/Black       #050505
+
+Neutral/0           #FFFFFF
+
+Figma Project: https://www.figma.com/design/eu7dLaM9pLWbZuB6hV2a8S/Google-Cert-Shop?node-id=0-1&t=ugSFD4O3pX7BOeIw-1
+
+Figma clicking prototype: https://www.figma.com/proto/eu7dLaM9pLWbZuB6hV2a8S/Google-Cert-Shop?node-id=1-16&p=f&viewport=-1817%2C307%2C0.33&t=br2LR4qYjOsDfHfg-1&scaling=contain&content-scaling=fixed&starting-point-node-id=1%3A16&page-id=0%3A1
