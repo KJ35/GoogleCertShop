@@ -1,7 +1,11 @@
-// Find the featured-product button and the category section it should reveal.
-const shopNow = document.querySelector("#shop-now");
+// Import the controllers for the home and shoes pages.
+import HomePage from "./home-page.js";
+import ShoesPage from "./shoes-page.js";
+import SearchPage from "./search-page.js";
+import NewArrivalsPage from "./new-arrivals-page.js";
 
-// Smoothly move shoppers from the hero to the category links.
-shopNow.addEventListener("click", () => {
-  document.querySelector("#shop").scrollIntoView({ behavior: "smooth" });
-});
+// Each controller checks for its page markup before attaching event handlers.
+HomePage.initialize();
+ShoesPage.initialize();
+SearchPage.initialize();
+NewArrivalsPage.initialize();

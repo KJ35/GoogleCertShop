@@ -1,0 +1,67 @@
+{
+  "products": [
+    {
+      "name": "Crown Flow",
+      "category": "shoes",
+      "price": 140,
+      "sale": null,
+      "newRelease": false,
+      "image": "Images/Products/CrownFlow/CrownFlow Black, Purple, and Gold Sneaker.png",
+      "imageAlt": "Black Crown Flow sneaker with purple and gold accents"
+    },
+    {
+      "name": "Crown Hoodie",
+      "category": "clothing",
+      "price": 90,
+      "sale": null,
+      "newRelease": false,
+      "image": "Images/Products/CrownHoodie/Graffiti Crown Colorblock Hoodie.png",
+      "imageAlt": "Crown colorblock hoodie with graffiti graphics"
+    },
+    {
+      "name": "Crown Pants",
+      "category": "clothing",
+      "price": 100,
+      "sale": null,
+      "newRelease": true,
+      "image": "Images/Products/CrownJoggers/Color-Blocked Crown Jogger Pants.png",
+      "imageAlt": "Color-blocked crown jogger pants"
+    },
+    {
+      "name": "Crown Pastel",
+      "category": "shoes",
+      "price": 125,
+      "sale": null,
+      "newRelease": false,
+      "image": "Images/Products/CrownPastels/Pastel Crown Gum-Sole Sneaker.png",
+      "imageAlt": "Pastel crown gum-sole sneaker"
+    },
+    {
+      "name": "Crown Socks",
+      "category": "clothing",
+      "price": 30,
+      "sale": 15,
+      "newRelease": false,
+      "image": "Images/Products/Socks/Neon Crown Graffiti Crew Socks.png",
+      "imageAlt": "Neon crown graffiti crew socks"
+    },
+    {
+      "name": "King Jo 1.0",
+      "category": "shoes",
+      "price": 125,
+      "sale": null,
+      "newRelease": true,
+      "image": "Images/Products/KJ1s/KingJo1sSide.png",
+      "imageAlt": "King Jo 1.0 black sneaker with pink crown"
+    },
+    {
+      "name": "Royal Drip",
+      "category": "shoes",
+      "price": 75,
+      "sale": 50,
+      "newRelease": false,
+      "image": "Images/Products/RoyalDrip/RoyalDrip Blue Crown Slide-2.png",
+      "imageAlt": "Royal Drip blue crown slide"
+    }
+  ]
+}

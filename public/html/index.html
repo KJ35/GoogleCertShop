@@ -13,7 +13,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
     <!-- Apply local styles after Bootstrap so brand styles can override defaults. -->
-    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="../css/styles.css">
   </head>
   <body>
     <!-- Site header: brand mark, primary links, and account/cart actions. -->
@@ -22,23 +22,24 @@
         <div class="row h-100 align-items-center">
           <!-- Brand logo links back to the home page. -->
           <div class="col-4 col-md-3">
-            <a href="/" aria-label="KJ's Shop home">
-              <img class="brand" src="/Images/IconsAndLogos/KJsShopLogo-Horizontal.png" alt="KJ's Shop">
+            <a href="../html/index.html" aria-label="KJ's Shop home">
+              <img class="brand" src="../Images/IconsAndLogos/KJsShopLogo-Horizontal.png" alt="KJ's Shop">
             </a>
           </div>
           <!-- Main navigation uses Bootstrap columns and hides Shop on narrow screens. -->
           <nav class="col-5 col-md-6 main-nav" aria-label="Main navigation">
-            <a href="/">Home</a>
+            <a class="active" href="../html/index.html" aria-current="page">Home</a>
             <a class="d-none d-sm-inline" href="#shop">Shop</a>
-            <a href="#new-arrivals">New Arrivals</a>
+            <a class="d-none d-sm-inline" href="../html/new-arrivals.html">New Arrivals</a>
+            <a href="../html/search.html">Search</a>
           </nav>
           <!-- Account and cart buttons are grouped at the right side of the header. -->
           <div class="col-3 col-md-3 actions">
             <button class="icon-button profile-button" type="button" aria-label="Account">
-              <img src="/Images/IconsAndLogos/UserProfile.png" alt="">
+              <img src="../Images/IconsAndLogos/UserProfile.png" alt="">
             </button>
             <button class="icon-button cart-button" type="button" aria-label="Shopping cart">
-              <img src="/Images/IconsAndLogos/CartLogo.png" alt="">
+              <img src="../Images/IconsAndLogos/CartLogo.png" alt="">
               <span class="cart-count" id="cart-count">0</span>
             </button>
           </div>
@@ -52,7 +53,7 @@
         <!-- Featured product image and the call-to-action button. -->
         <section class="col-lg-8 hero-column" id="new-arrivals" aria-label="New release">
           <div class="hero">
-            <img src="/Images/Products/KJ1s/KingJo1s.png" alt="King Jo 1.0 new release sneakers">
+            <img src="../Images/Products/KJ1s/KingJo1s.png" alt="King Jo 1.0 new release sneakers">
             <button class="shop-now" type="button" id="shop-now">Shop Now</button>
           </div>
         </section>
@@ -62,7 +63,7 @@
           <h1>Shop by Category</h1>
           <p>Find your next favorite.</p>
           <div class="category-list">
-            <a class="category-link" href="#shoes">Shoes</a>
+            <a class="category-link" id="shoes-link" href="../html/shoes.html">Shoes</a>
             <a class="category-link" href="#clothing">Clothing</a>
             <a class="category-link" href="#features">Features</a>
             <a class="category-link" href="#sales">Sales</a>
@@ -72,6 +73,6 @@
     </main>
 
     <!-- Defer interaction code until the page markup has been parsed. -->
-    <script src="/scripts/main.js" defer></script>
+    <script type="module" src="../scripts/main.js"></script>
   </body>
 </html>

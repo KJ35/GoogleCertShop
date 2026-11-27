@@ -1,0 +1,34 @@
+// Loads and validates product records from the JSON data source.
+export default class databaseReader {
+  // Fetch, validate, and return products in alphabetical order.
+  async loadProducts() {
+    const response = await fetch("../data/products.json");
+    if (!response.ok) {
+      throw new Error(`Product data request failed: ${response.status} ${response.statusText}`);
+    }
+
+    const data = await response.json();
+    if (!data || !Array.isArray(data.products) || data.products.length === 0 || !data.products.every(product => this.isValidProduct(product))) {
+      throw new Error("Product data must contain products with valid categories, names, prices, and images.");
+    }
+
+    return [...data.products].sort((first, second) =>
+      first.name.localeCompare(second.name, "en", { sensitivity: "base" })
+    );
+  }
+
+  // Check product categories, names, prices, release status, and image metadata.
+  isValidProduct(product) {
+    return product !== null
+      && typeof product === "object"
+      && ["shoes", "clothing"].includes(product.category)
+      && typeof product.name === "string"
+      && product.name.trim().length > 0
+      && Number.isFinite(product.price)
+      && product.price > 0
+      && (product.sale === null || (Number.isFinite(product.sale) && product.sale >= 0 && product.sale < product.price))
+      && typeof product.newRelease === "boolean"
+      && typeof product.image === "string"
+      && typeof product.imageAlt === "string";
+  }
+}
