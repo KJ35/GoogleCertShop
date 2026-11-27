@@ -1,0 +1,385 @@
+/* ===== Theme and base styles ===== */
+/* Shared brand colors used throughout the storefront. */
+:root {
+  --pink: #ff0a78;
+  --black: #050505;
+  --white: #ffffff;
+  --blue: #003dcc;
+}
+
+/* Include borders and padding in element dimensions for predictable layouts. */
+* {
+  box-sizing: border-box;
+}
+
+/* Set the page's base typography, color, and background. */
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #f7f7f7;
+  color: var(--black);
+  font-family: "Oswald", Arial, sans-serif;
+}
+
+/* Keep form controls consistent with the site's selected typeface. */
+button,
+input {
+  font: inherit;
+}
+
+/* ===== Category panel and category links ===== */
+/* Add spacing around the category heading, description, and links. */
+.category-panel {
+  padding: 10px 15px 8px;
+}
+
+/* Emphasize the category section's main heading. */
+.category-panel h1 {
+  margin: 0;
+  font-family: "Anton", "Oswald", sans-serif;
+  font-size: 44px;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+/* Style the supporting copy below the category heading. */
+.category-panel p {
+  margin: 10px 0 24px;
+  color: #474747;
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+/* Stack category links with consistent gaps. */
+.category-list {
+  display: grid;
+  gap: 16px;
+}
+
+/* Present each product category as a prominent dark button. */
+.category-link {
+  height: 86px;
+  border: 2px solid var(--pink);
+  border-radius: 10px;
+  background: #050505;
+  color: var(--white);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  padding: 0 25px;
+  font-family: "Anton", "Oswald", sans-serif;
+  font-size: 32px;
+  text-transform: uppercase;
+  transition: transform 150ms ease, background 150ms ease;
+}
+
+/* Highlight a category link during pointer or keyboard interaction. */
+.category-link:hover,
+.category-link:focus-visible {
+  background: var(--pink);
+  transform: translateX(4px);
+  outline: none;
+}
+
+/* ===== Header: account and cart controls ===== */
+/* Align the account and cart controls at the end of the header. */
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 23px;
+}
+
+/* Reserve space for the cart icon and its optional item badge. */
+.cart-button {
+  width: 57px;
+  height: 50px;
+  position: relative;
+}
+
+/* Scale the cart artwork without distorting its proportions. */
+.cart-button img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Position and style the item-count badge on the cart. */
+.cart-count {
+  position: absolute;
+  top: -7px;
+  right: -5px;
+  min-width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: var(--pink);
+  color: var(--white);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Display the cart badge only when the script marks it as visible. */
+.cart-count.visible {
+  display: flex;
+}
+
+/* Remove default button chrome while retaining a pointer cursor. */
+.icon-button {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* Crop the profile image into a circular account control. */
+.profile-button {
+  width: 47px;
+  height: 47px;
+  border: 3px solid var(--white);
+  border-radius: 50%;
+  position: relative;
+  background: var(--white);
+  overflow: hidden;
+}
+
+/* Fill the profile button with its user icon. */
+.profile-button img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ===== Header: brand and navigation ===== */
+/* Size and align the shop logo inside the Bootstrap header grid. */
+.brand {
+  width: 205px;
+  height: 68px;
+  display: block;
+  object-fit: contain;
+  object-position: left center;
+}
+
+/* Lay out the main navigation links across the header. */
+.main-nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: clamp(28px, 4vw, 64px);
+  padding-left: 48px;
+}
+
+/* Set typography and spacing for each primary navigation link. */
+.main-nav a {
+  color: var(--white);
+  text-decoration: none;
+  font-family: "Anton", "Oswald", sans-serif;
+  font-size: 20px;
+  line-height: 1;
+  position: relative;
+  padding: 31px 2px 27px;
+}
+
+/* Mark the current home link with an underline. */
+.main-nav a:first-child::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 17px;
+  height: 3px;
+  background: var(--pink);
+}
+
+/* Style the dark header and its pink brand divider. */
+.topbar {
+  height: 88px;
+  background: #050505;
+  border-bottom: 3px solid var(--pink);
+}
+
+/* ===== Main layout and featured product ===== */
+/* Frame the featured product artwork and provide a positioning context. */
+.hero {
+  aspect-ratio: 3 / 2;
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+  background: #07080a;
+  border: 1px solid #ececec;
+}
+
+/* Fill the hero with the product image while preserving its proportions. */
+.hero img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Add breathing room between the hero and the category column. */
+.hero-column {
+  padding-right: 30px;
+}
+
+/* Set the spacing around the main Bootstrap content row. */
+.home-main {
+  margin: 52px 0 48px;
+  padding: 0 3.3vw;
+}
+
+/* Place the primary shopping action over the lower-right of the hero. */
+.shop-now {
+  position: absolute;
+  right: 36px;
+  bottom: 25px;
+  min-width: 145px;
+  height: 58px;
+  border: 2px solid var(--pink);
+  border-radius: 8px;
+  background: #050505;
+  color: var(--white);
+  text-transform: uppercase;
+  font-family: "Anton", "Oswald", sans-serif;
+  font-size: 22px;
+  cursor: pointer;
+  transition: background 150ms ease, color 150ms ease;
+}
+
+/* Highlight the hero action when hovered or keyboard-focused. */
+.shop-now:hover,
+.shop-now:focus-visible {
+  background: var(--pink);
+  outline: none;
+}
+
+/* ===== Tablet layout (Bootstrap large breakpoint) ===== */
+/* At Bootstrap's large breakpoint, stack hero and categories in two rows. */
+@media (max-width: 991.98px) {
+  /* Reduce the top offset on tablet-sized layouts. */
+  .home-main {
+    margin-top: 32px;
+  }
+
+  /* Maintain the hero image's landscape shape on tablet screens. */
+  .hero {
+    aspect-ratio: 3 / 2;
+  }
+
+  /* Use two columns for categories while the panel has room. */
+  .category-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Separate the category panel from the hero above it. */
+  .category-panel {
+    padding: 34px 15px 8px;
+  }
+}
+
+/* ===== Mobile layout ===== */
+/* Compact the header and content for phone-sized screens. */
+@media (max-width: 700px) {
+  /* Reduce the header height to suit the smaller viewport. */
+  .topbar {
+    height: 76px;
+  }
+
+  /* Scale down the logo on narrow screens. */
+  .brand {
+    width: 120px;
+    height: 58px;
+  }
+
+  /* Align the compact navigation beside the logo. */
+  .main-nav {
+    justify-content: flex-end;
+    gap: 14px;
+    padding-left: 0;
+  }
+
+  /* Use smaller link text and tighter vertical padding on mobile. */
+  .main-nav a {
+    font-size: 13px;
+    padding: 27px 0 23px;
+  }
+
+  /* Keep the middle navigation link hidden at phone widths. */
+  .main-nav a:nth-child(2) {
+    display: none;
+  }
+
+  /* Tighten spacing between the account and cart controls. */
+  .actions {
+    gap: 8px;
+  }
+
+  /* Reduce the account control dimensions on mobile. */
+  .profile-button {
+    width: 38px;
+    height: 38px;
+  }
+
+  /* Reduce the cart control dimensions on mobile. */
+  .cart-button {
+    width: 43px;
+    height: 42px;
+  }
+
+  /* Bring the main section closer to the topbar on mobile. */
+  .home-main {
+    margin-top: 18px;
+    padding: 0 15px;
+  }
+
+  /* Use a compact square hero image on phones. */
+  .hero {
+    aspect-ratio: 1 / 1;
+    min-height: 260px;
+    border-radius: 10px;
+  }
+
+  /* Adjust the image crop to keep the shoe prominent on small screens. */
+  .hero img {
+    object-position: 52% center;
+  }
+
+  /* Resize and reposition the hero action for mobile. */
+  .shop-now {
+    right: 14px;
+    bottom: 14px;
+    min-width: 120px;
+    height: 48px;
+    font-size: 18px;
+  }
+
+  /* Reduce category heading size on narrow screens. */
+  .category-panel h1 {
+    font-size: 36px;
+  }
+
+  /* Reduce category description size on narrow screens. */
+  .category-panel p {
+    font-size: 17px;
+  }
+
+  /* Stack category links into one column on mobile. */
+  .category-list {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  /* Reduce vertical spacing around the mobile category panel. */
+  .category-panel {
+    padding: 26px 15px 8px;
+  }
+
+  /* Make each category button shorter on mobile. */
+  .category-link {
+    height: 68px;
+    font-size: 26px;
+  }
+}

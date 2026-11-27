@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<!-- Main storefront page, kept separate from static assets and scripts. -->
+<html lang="en">
+  <head>
+    <!-- Set the document encoding and responsive viewport for mobile devices. -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>KJ's Shop | Home</title>
+    <!-- Load Bootstrap's grid and utilities before the shop-specific styles. -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" crossorigin="anonymous">
+    <!-- Connect to Google Fonts and load the display and body typefaces. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Apply local styles after Bootstrap so brand styles can override defaults. -->
+    <link rel="stylesheet" href="/css/styles.css">
+  </head>
+  <body>
+    <!-- Site header: brand mark, primary links, and account/cart actions. -->
+    <header class="topbar">
+      <div class="container-fluid h-100 px-3 px-md-4">
+        <div class="row h-100 align-items-center">
+          <!-- Brand logo links back to the home page. -->
+          <div class="col-4 col-md-3">
+            <a href="/" aria-label="KJ's Shop home">
+              <img class="brand" src="/Images/IconsAndLogos/KJsShopLogo-Horizontal.png" alt="KJ's Shop">
+            </a>
+          </div>
+          <!-- Main navigation uses Bootstrap columns and hides Shop on narrow screens. -->
+          <nav class="col-5 col-md-6 main-nav" aria-label="Main navigation">
+            <a href="/">Home</a>
+            <a class="d-none d-sm-inline" href="#shop">Shop</a>
+            <a href="#new-arrivals">New Arrivals</a>
+          </nav>
+          <!-- Account and cart buttons are grouped at the right side of the header. -->
+          <div class="col-3 col-md-3 actions">
+            <button class="icon-button profile-button" type="button" aria-label="Account">
+              <img src="/Images/IconsAndLogos/UserProfile.png" alt="">
+            </button>
+            <button class="icon-button cart-button" type="button" aria-label="Shopping cart">
+              <img src="/Images/IconsAndLogos/CartLogo.png" alt="">
+              <span class="cart-count" id="cart-count">0</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main home content: featured release beside the shopping categories. -->
+    <main class="container-fluid home-main">
+      <div class="row align-items-center">
+        <!-- Featured product image and the call-to-action button. -->
+        <section class="col-lg-8 hero-column" id="new-arrivals" aria-label="New release">
+          <div class="hero">
+            <img src="/Images/Products/KJ1s/KingJo1s.png" alt="King Jo 1.0 new release sneakers">
+            <button class="shop-now" type="button" id="shop-now">Shop Now</button>
+          </div>
+        </section>
+
+        <!-- Category links let shoppers jump to each product collection. -->
+        <section class="col-lg-4 category-panel" id="shop">
+          <h1>Shop by Category</h1>
+          <p>Find your next favorite.</p>
+          <div class="category-list">
+            <a class="category-link" href="#shoes">Shoes</a>
+            <a class="category-link" href="#clothing">Clothing</a>
+            <a class="category-link" href="#features">Features</a>
+            <a class="category-link" href="#sales">Sales</a>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Defer interaction code until the page markup has been parsed. -->
+    <script src="/scripts/main.js" defer></script>
+  </body>
+</html>
