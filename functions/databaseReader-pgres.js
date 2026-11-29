@@ -9,32 +9,35 @@ function getPool() {
     return pool;
   }
 
-  // const requiredSettings = ["localhost", "PGPORT", "PGDATABASE", "PGUSER", "PGPASSWORD", "PGSSL"];
-  // const missingSettings = requiredSettings.filter(setting =>
-  //   typeof process.env[setting] !== "string" || process.env[setting].length === 0
-  // );
-  // if (missingSettings.length > 0) {
-  //   throw new Error(
-  //     `Missing PostgreSQL settings: ${missingSettings.join(", ")}. ` +
-  //     "Copy functions/.secret.local.example to functions/.secret.local and fill it in, " +
-  //     "or set the values in the runtime environment."
-  //   );
-  // }
+  // PostgreSQL credentials grant database access, so keep them out of source
+  // and browser code. Local runs read the ignored .secret.local file; deployed
+  // Functions receive the bound Secret Manager values through process.env.
+  const requiredSettings = ["PGHOST", "PGPORT", "PGDATABASE", "PGUSER", "PGPASSWORD", "PGSSL"];
+  const missingSettings = requiredSettings.filter(setting =>
+    typeof process.env[setting] !== "string" || process.env[setting].length === 0
+  );
+  if (missingSettings.length > 0) {
+    throw new Error(
+      `Missing PostgreSQL settings: ${missingSettings.join(", ")}. ` +
+      "Copy functions/.secret.local.example to functions/.secret.local and fill it in, " +
+      "or set the values in the runtime environment."
+    );
+  }
 
-  // const port = Number(process.env.PGPORT);
-  // if (!Number.isInteger(port) || port < 1 || port > 65535) {
-  //   throw new Error("PGPORT must be an integer between 1 and 65535.");
-  // }
-  // if (!["true", "false"].includes(process.env.PGSSL)) {
-  //   throw new Error("PGSSL must be set to true or false.");
-  // }
+  const port = Number(process.env.PGPORT);
+  if (!Number.isInteger(port) || port < 1 || port > 65535) {
+    throw new Error("PGPORT must be an integer between 1 and 65535.");
+  }
+  if (!["true", "false"].includes(process.env.PGSSL)) {
+    throw new Error("PGSSL must be set to true or false.");
+  }
 
   pool = new Pool({
-    host: "localhost",
-    port:5432,
-    database: "Google-Cert-Shop",
-    user: "mcgeejosiah",
-    password: "password1*",
+    host: process.env.PGHOST,
+    port,
+    database: process.env.PGDATABASE,
+    user: process.env.PGUSER,
+    password: process.env.PGPASSWORD,
     ssl: process.env.PGSSL === "true" ? { rejectUnauthorized: true } : false,
     max: 5,
     connectionTimeoutMillis: 10000,
@@ -129,6 +132,8 @@ async function getProductsFromDatabase() {
 }
 
 if (require.main === module) {
+  // Load local credentials only for direct CLI runs. Firebase supplies deployed
+  // credentials through the runtime environment instead.
   try {
     process.loadEnvFile(path.join(__dirname, ".secret.local"));
   } catch (error) {
