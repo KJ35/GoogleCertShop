@@ -17,6 +17,7 @@ export default class ProductCatalog {
   createProductCard(product) {
     const card = document.createElement("article");
     card.className = "product-card";
+    card.dataset.productId = product.id;
     card.dataset.search = product.name.toLowerCase();
 
     const image = document.createElement("img");

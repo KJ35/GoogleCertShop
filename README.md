@@ -10,19 +10,17 @@ A responsive storefront project for KJ's Shop, built around the Google Cert-Shop
 - `public/html/search.html` searches products across shoe and clothing categories.
 - The home page's **Shop Now** button scrolls to the category links.
 - The **Shoes** category opens the shoes page.
-- `public/data/products.json` stores product categories, names, prices, sale prices, new-release status, and image details. A `null` sale value means the product is not on sale.
+- `public/data/products.json` stores unique integer product IDs, categories, names, prices, sale prices, new-release status, and image details. Product IDs are exposed on catalog cards as `data-product-id`. A `null` sale value means the product is not on sale.
 - The shoes page loads shoe products from the shared JSON file and filters them as shoppers search; clothing products remain in the data for clothing pages.
 - `public/css/styles.css` contains the storefront styles and responsive layouts.
-- `public/scripts/main.js` initializes the page controllers.
-- `public/scripts/page-controller.js` provides shared page detection, required-element lookup, and an abstract initialization method.
-- `public/scripts/databaseReader.js` loads, validates, and alphabetizes product data from the JSON file.
-- `public/scripts/product-catalog.js` renders shared product cards.
-- `public/scripts/home-page.js` extends the shared controller and handles home page interactions.
-- `public/scripts/shoes-page.js` extends the shared controller and loads and filters the shoes catalog.
-- `public/scripts/search-page.js` extends the shared controller and searches the full product catalog.
-- `public/scripts/new-arrivals-page.js` extends the shared controller and displays only new-release products.
+- `public/scripts/frontend/` contains browser scripts, including page controllers, product validation, and catalog rendering.
+- `public/scripts/backend/` contains PostgreSQL read and write scripts.
 
 Bootstrap 4.6.2 styles and the Anton/Oswald fonts are loaded from CDNs, so an internet connection is needed to load them.
+
+## PostgreSQL product import
+
+The JSON products include a `birthDate` used by the PostgreSQL writer for the table's `product-birth` column. New releases are dated within the current week; other products are dated six months earlier. Run `node public/scripts/backend/databaseWriter-pgres.js` with the PostgreSQL connection configured through the standard `PGHOST`, `PGPORT`, `PGDATABASE`, `PGUSER`, and `PGPASSWORD` environment variables. The writer uses the JSON IDs, upserts rows by `product-id`, and advances the identity sequence.
 
 ## Project structure
 
@@ -30,7 +28,9 @@ Bootstrap 4.6.2 styles and the Anton/Oswald fonts are loaded from CDNs, so an in
 public/
   html/          HTML pages
   css/            Storefront styles
-  scripts/        Data store, catalog renderer, page controllers, entry point, and Bootstrap Material Design script asset
+  scripts/
+    frontend/     Browser data store, catalog renderer, page controllers, and entry point
+    backend/      PostgreSQL reader and writer
   data/           Product catalog JSON
   Images/         Product, logo, and inspiration images
   google-cert/    Design reference files

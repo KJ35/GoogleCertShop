@@ -1,6 +1,8 @@
 {
   "products": [
     {
+      "id": 1,
+      "birthDate": "2026-05-28",
       "name": "Crown Flow",
       "category": "shoes",
       "price": 140,
@@ -10,6 +12,8 @@
       "imageAlt": "Black Crown Flow sneaker with purple and gold accents"
     },
     {
+      "id": 2,
+      "birthDate": "2026-05-28",
       "name": "Crown Hoodie",
       "category": "clothing",
       "price": 90,
@@ -19,6 +23,8 @@
       "imageAlt": "Crown colorblock hoodie with graffiti graphics"
     },
     {
+      "id": 3,
+      "birthDate": "2026-11-25",
       "name": "Crown Pants",
       "category": "clothing",
       "price": 100,
@@ -28,6 +34,8 @@
       "imageAlt": "Color-blocked crown jogger pants"
     },
     {
+      "id": 4,
+      "birthDate": "2026-05-28",
       "name": "Crown Pastel",
       "category": "shoes",
       "price": 125,
@@ -37,6 +45,8 @@
       "imageAlt": "Pastel crown gum-sole sneaker"
     },
     {
+      "id": 5,
+      "birthDate": "2026-05-28",
       "name": "Crown Socks",
       "category": "clothing",
       "price": 30,
@@ -46,6 +56,8 @@
       "imageAlt": "Neon crown graffiti crew socks"
     },
     {
+      "id": 6,
+      "birthDate": "2026-11-27",
       "name": "King Jo 1.0",
       "category": "shoes",
       "price": 125,
@@ -55,6 +67,8 @@
       "imageAlt": "King Jo 1.0 black sneaker with pink crown"
     },
     {
+      "id": 7,
+      "birthDate": "2026-05-28",
       "name": "Royal Drip",
       "category": "shoes",
       "price": 75,

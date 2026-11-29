@@ -8,8 +8,10 @@ export default class databaseReader {
     }
 
     const data = await response.json();
-    if (!data || !Array.isArray(data.products) || data.products.length === 0 || !data.products.every(product => this.isValidProduct(product))) {
-      throw new Error("Product data must contain products with valid categories, names, prices, and images.");
+    if (!data || !Array.isArray(data.products) || data.products.length === 0
+      || !data.products.every(product => this.isValidProduct(product))
+      || new Set(data.products.map(product => product.id)).size !== data.products.length) {
+      throw new Error("Product data must contain products with unique IDs and valid categories, names, prices, and images.");
     }
 
     return [...data.products].sort((first, second) =>
@@ -21,6 +23,8 @@ export default class databaseReader {
   isValidProduct(product) {
     return product !== null
       && typeof product === "object"
+      && Number.isSafeInteger(product.id)
+      && product.id > 0
       && ["shoes", "clothing"].includes(product.category)
       && typeof product.name === "string"
       && product.name.trim().length > 0
