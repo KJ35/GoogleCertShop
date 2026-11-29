@@ -1,4 +1,7 @@
 {
+  "functions": {
+    "source": "functions"
+  },
   "hosting": {
     "public": "public",
     "ignore": [
@@ -7,6 +10,13 @@
       "**/node_modules/**"
     ],
     "rewrites": [
+      {
+        "source": "/api/products",
+        "function": {
+          "functionId": "productsApi",
+          "region": "us-central1"
+        }
+      },
       {
         "source": "**",
         "destination": "/html/index.html"

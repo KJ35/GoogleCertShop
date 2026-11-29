@@ -1,7 +1,7 @@
 // Searches and displays matching products across all catalog categories.
 import PageController from "./page-controller.js";
 import ProductCatalog from "./product-catalog.js";
-import databaseReader from "./databaseReader.js";
+import databaseReader from "../backend/databaseReader.js";
 
 export default class SearchPage extends PageController {
   // Store page elements and initialize catalog state.

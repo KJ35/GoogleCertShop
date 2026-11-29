@@ -1,17 +1,19 @@
-// Loads and validates product records from the JSON data source.
+// Loads and validates products from the database API.
 export default class databaseReader {
   // Fetch, validate, and return products in alphabetical order.
   async loadProducts() {
-    const response = await fetch("../data/products.json");
+    const response = await fetch("/api/products", {
+      headers: { Accept: "application/json" }
+    });
     if (!response.ok) {
-      throw new Error(`Product data request failed: ${response.status} ${response.statusText}`);
+      throw new Error(`Product API request failed: ${response.status} ${response.statusText}`);
     }
 
     const data = await response.json();
     if (!data || !Array.isArray(data.products) || data.products.length === 0
       || !data.products.every(product => this.isValidProduct(product))
       || new Set(data.products.map(product => product.id)).size !== data.products.length) {
-      throw new Error("Product data must contain products with unique IDs and valid categories, names, prices, and images.");
+      throw new Error("Product API must return products with unique IDs and valid categories, names, prices, and images.");
     }
 
     return [...data.products].sort((first, second) =>

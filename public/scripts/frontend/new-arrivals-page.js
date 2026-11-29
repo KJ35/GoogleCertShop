@@ -1,7 +1,7 @@
 // Displays only products marked as new releases in the catalog.
 import PageController from "./page-controller.js";
 import ProductCatalog from "./product-catalog.js";
-import databaseReader from "./databaseReader.js";
+import databaseReader from "../backend/databaseReader.js";
 
 export default class NewArrivalsPage extends PageController {
   constructor() {
