@@ -1,9 +1,11 @@
 const { Pool } = require("pg");
 const path = require("node:path");
 
+// Cache the pool so requests can reuse its database connections.
 const dayMilliseconds = 24 * 60 * 60 * 1000;
 let pool;
 
+// Create the connection pool on first use after validating its configuration.
 function getPool() {
   if (pool) {
     return pool;
@@ -47,6 +49,7 @@ function getPool() {
   return pool;
 }
 
+// Accept only real calendar dates in the database's YYYY-MM-DD format.
 function isValidDate(value) {
   if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
     return false;
@@ -57,6 +60,7 @@ function isValidDate(value) {
     && parsedDate.toISOString().slice(0, 10) === value;
 }
 
+// Mark products released today or within the previous 30 days as new.
 function isWithinPastMonth(value, currentDate = new Date()) {
   const productDate = Date.parse(`${value}T00:00:00.000Z`);
   const today = Date.UTC(
@@ -69,6 +73,7 @@ function isWithinPastMonth(value, currentDate = new Date()) {
   return productDate >= oneMonthAgo && productDate <= today;
 }
 
+// Convert a PostgreSQL row into the validated shape expected by the website.
 function createWebsiteProduct(row) {
   if (!row || typeof row !== "object") {
     throw new Error("PostgreSQL returned an invalid product row.");
@@ -86,6 +91,7 @@ function createWebsiteProduct(row) {
     imageAlt: row.imageAlt
   };
 
+  // Validate database values at the boundary before returning them to the API.
   if (!Number.isSafeInteger(product.id) || product.id < 1
     || !["shoes", "clothing"].includes(product.category)
     || typeof product.name !== "string" || product.name.trim().length === 0
@@ -100,6 +106,7 @@ function createWebsiteProduct(row) {
   return product;
 }
 
+// Read products, reject duplicate IDs, and return them sorted by name.
 async function getProductsFromDatabase() {
   const result = await getPool().query(`
     SELECT
@@ -115,6 +122,7 @@ async function getProductsFromDatabase() {
     ORDER BY "product-id"
   `);
 
+  // Detect duplicate IDs even if the database query unexpectedly returns them.
   const ids = new Set();
   const products = result.rows.map(row => {
     const product = createWebsiteProduct(row);
@@ -142,6 +150,7 @@ if (require.main === module) {
     }
   }
 
+  // Run the reader directly for local troubleshooting without starting Firebase.
   if (process.exitCode !== 1) {
     getProductsFromDatabase()
     .then(products => console.table(products))
