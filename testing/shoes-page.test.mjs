@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import ShoesPage from "../public/scripts/frontend/shoes-page.js";
+import ShoesPage from "../public/scripts/frontend/pages/shoes-page.js";
 import { FakeElement, products } from "./test-helpers.mjs";
 
 test("shoes-page.js filters product cards by a case-insensitive query", () => {

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import CartPage from "../public/scripts/frontend/cart-page.js";
+import CartPage from "../public/scripts/frontend/pages/cart-page.js";
 import { FakeElement } from "./test-helpers.mjs";
 
 test("cart-page.js renders item details and totals", () => {

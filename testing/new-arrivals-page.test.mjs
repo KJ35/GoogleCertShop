@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import NewArrivalsPage from "../public/scripts/frontend/new-arrivals-page.js";
+import NewArrivalsPage from "../public/scripts/frontend/pages/new-arrivals-page.js";
 import { products } from "./test-helpers.mjs";
 
 test("new-arrivals-page.js renders only products marked as new", async () => {

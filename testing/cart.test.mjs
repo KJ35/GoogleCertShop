@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import Cart from "../public/scripts/frontend/cart.js";
+import Cart from "../public/scripts/frontend/data/cart.js";
 import { MemoryStorage } from "./test-helpers.mjs";
 
 test("cart.js adds, increments, removes, and clears items", () => {

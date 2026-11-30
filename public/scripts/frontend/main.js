@@ -1,15 +1,15 @@
 // Import the controllers for the home and shoes pages.
-import HomePage from "./home-page.js";
-import ShoesPage from "./shoes-page.js";
-import SearchPage from "./search-page.js";
-import NewArrivalsPage from "./new-arrivals-page.js";
-import CategoryPage from "./category-page.js";
-import ProductDetailPage from "./product-detail-page.js";
-import CartPage from "./cart-page.js";
-import CheckoutFormPage from "./checkout-form-page.js";
-import OrderConfirmationPage from "./order-confirmation-page.js";
-import Cart from "./cart.js";
-import { setCategoryAttributes } from "./category-page-attributes.js";
+import HomePage from "./pages/home-page.js";
+import ShoesPage from "./pages/shoes-page.js";
+import SearchPage from "./pages/search-page.js";
+import NewArrivalsPage from "./pages/new-arrivals-page.js";
+import CategoryPage from "./pages/category-page.js";
+import ProductDetailPage from "./pages/product-detail-page.js";
+import CartPage from "./pages/cart-page.js";
+import CheckoutFormPage from "./pages/checkout-form-page.js";
+import OrderConfirmationPage from "./pages/order-confirmation-page.js";
+import Cart from "./data/cart.js";
+import { setCategoryAttributes } from "./utils/category-page-attributes.js";
 
 // Each controller checks for its page markup before attaching event handlers.
 setCategoryAttributes();

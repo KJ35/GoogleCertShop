@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import PageController from "../public/scripts/frontend/page-controller.js";
+import PageController from "../public/scripts/frontend/pages/page-controller.js";
 
 test("page-controller.js enforces abstract methods and required elements", () => {
   assert.throws(() => new PageController(), /abstract/);

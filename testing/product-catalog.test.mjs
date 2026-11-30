@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import ProductCatalog from "../public/scripts/frontend/product-catalog.js";
+import ProductCatalog from "../public/scripts/frontend/components/product-catalog.js";
 import { FakeElement, products } from "./test-helpers.mjs";
 
 test("product-catalog.js creates sale and new-release cards with links and prices", () => {

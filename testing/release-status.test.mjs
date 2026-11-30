@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { isWithinPastMonth, isNewRelease } from "../public/scripts/frontend/release-status.js";
+import { isWithinPastMonth, isNewRelease } from "../public/scripts/frontend/utils/release-status.js";
 
 test("release-status.js includes dates within the past 30 days", () => {
   const today = new Date("2026-11-29T12:00:00Z");

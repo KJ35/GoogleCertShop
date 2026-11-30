@@ -1,5 +1,5 @@
 import PageController from "./page-controller.js";
-import Cart from "./cart.js";
+import Cart from "../data/cart.js";
 
 export default class CartPage extends PageController {
   constructor() {

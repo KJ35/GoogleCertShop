@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import OrderConfirmationPage from "../public/scripts/frontend/order-confirmation-page.js";
+import OrderConfirmationPage from "../public/scripts/frontend/pages/order-confirmation-page.js";
 import { FakeElement } from "./test-helpers.mjs";
 
 test("order-confirmation-page.js renders actual cart items and saved totals", () => {

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import SearchPage from "../public/scripts/frontend/search-page.js";
+import SearchPage from "../public/scripts/frontend/pages/search-page.js";
 import { products } from "./test-helpers.mjs";
 
 test("search-page.js displays matching products and result count", () => {

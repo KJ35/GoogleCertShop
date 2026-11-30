@@ -1,7 +1,7 @@
 // Loads shoe data, renders product cards, and filters the catalog by product name.
 import PageController from "./page-controller.js";
-import ProductCatalog from "./product-catalog.js";
-import databaseReader from "../backend/databaseReader.js";
+import ProductCatalog from "../components/product-catalog.js";
+import databaseReader from "../../backend/databaseReader.js";
 
 export default class ShoesPage extends PageController {
   // Store page elements, initialize product state, and register search handlers.

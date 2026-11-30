@@ -1,5 +1,5 @@
 // Creates product cards for catalog pages.
-import { isNewRelease } from "./release-status.js";
+import { isNewRelease } from "../utils/release-status.js";
 
 export default class ProductCatalog {
   constructor() {

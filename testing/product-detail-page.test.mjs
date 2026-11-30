@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import ProductDetailPage from "../public/scripts/frontend/product-detail-page.js";
+import ProductDetailPage from "../public/scripts/frontend/pages/product-detail-page.js";
 import { FakeElement, MemoryStorage, products } from "./test-helpers.mjs";
 
 test("product-detail-page.js loads product information and adds selected quantity without navigating", async t => {

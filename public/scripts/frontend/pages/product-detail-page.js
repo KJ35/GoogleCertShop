@@ -1,7 +1,7 @@
 import PageController from "./page-controller.js";
-import databaseReader from "../backend/databaseReader.js";
-import { isNewRelease } from "./release-status.js";
-import Cart from "./cart.js";
+import databaseReader from "../../backend/databaseReader.js";
+import { isNewRelease } from "../utils/release-status.js";
+import Cart from "../data/cart.js";
 
 export default class ProductDetailPage extends PageController {
   constructor() {

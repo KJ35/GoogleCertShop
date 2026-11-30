@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import HomePage from "../public/scripts/frontend/home-page.js";
+import HomePage from "../public/scripts/frontend/pages/home-page.js";
 
 test("home-page.js navigates its Shoes link to the linked catalog", () => {
   const originalWindow = globalThis.window;

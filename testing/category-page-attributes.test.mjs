@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { setCategoryAttributes } from "../public/scripts/frontend/category-page-attributes.js";
+import { setCategoryAttributes } from "../public/scripts/frontend/utils/category-page-attributes.js";
 import { FakeElement } from "./test-helpers.mjs";
 
 test("category-page-attributes.js marks only category sections present in the page", () => {

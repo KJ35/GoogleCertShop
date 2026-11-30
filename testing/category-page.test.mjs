@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import CategoryPage from "../public/scripts/frontend/category-page.js";
+import CategoryPage from "../public/scripts/frontend/pages/category-page.js";
 import { products } from "./test-helpers.mjs";
 
 test("category-page.js shows all products for the all category", async t => {

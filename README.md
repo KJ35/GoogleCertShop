@@ -57,7 +57,13 @@ public/
   html/          Storefront pages
   css/           Storefront styles
   scripts/
-    frontend/    Page controllers, cart, catalog rendering, and entry point
+    frontend/
+      pages/       Storefront page controllers
+      components/  Reusable product catalog rendering
+      data/        Cart state and persistence
+      utils/       Shared release and category helpers
+      vendor/      Bundled third-party scripts
+      main.js      Frontend entry point
     backend/     Browser-side product API reader and JSON fallback
   data/          Local product data used when the API is unavailable
   Images/        Product, logo, and inspiration images

@@ -1,7 +1,7 @@
 import PageController from "./page-controller.js";
-import ProductCatalog from "./product-catalog.js";
-import databaseReader from "../backend/databaseReader.js";
-import { isNewRelease } from "./release-status.js";
+import ProductCatalog from "../components/product-catalog.js";
+import databaseReader from "../../backend/databaseReader.js";
+import { isNewRelease } from "../utils/release-status.js";
 
 export default class CategoryPage extends PageController {
   constructor() {
