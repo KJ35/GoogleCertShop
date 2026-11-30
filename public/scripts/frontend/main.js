@@ -6,6 +6,8 @@ import NewArrivalsPage from "./new-arrivals-page.js";
 import CategoryPage from "./category-page.js";
 import ProductDetailPage from "./product-detail-page.js";
 import CartPage from "./cart-page.js";
+import CheckoutFormPage from "./checkout-form-page.js";
+import OrderConfirmationPage from "./order-confirmation-page.js";
 import Cart from "./cart.js";
 import { setCategoryAttributes } from "./category-page-attributes.js";
 
@@ -18,6 +20,8 @@ NewArrivalsPage.initialize();
 CategoryPage.initialize();
 ProductDetailPage.initialize();
 CartPage.initialize();
+CheckoutFormPage.initialize();
+OrderConfirmationPage.initialize();
 
 const headerCart = new Cart();
 const updateCartCount = cartCount => {
@@ -45,10 +49,3 @@ if (signUpForm) {
   });
 }
 
-const checkoutForm = document.querySelector("#checkout-form");
-if (checkoutForm) {
-  checkoutForm.addEventListener("submit", event => {
-    event.preventDefault();
-    window.location.assign("../html/order-confirmation.html");
-  });
-}

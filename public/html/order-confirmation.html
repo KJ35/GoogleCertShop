@@ -14,9 +14,18 @@
       <nav class="col-5 col-md-6 main-nav"><a href="../html/index.html">Home</a><a class="d-none d-sm-inline" href="../html/shop.html">Shop</a><a class="d-none d-sm-inline" href="../html/new-arrivals.html">New Arrivals</a><a href="../html/search.html">Search</a></nav>
       <div class="col-3 col-md-3 actions"><a class="icon-button profile-button" href="../html/sign-in.html" aria-label="Account"><img src="../Images/IconsAndLogos/UserProfile.png" alt=""></a><a class="icon-button cart-button" href="../html/cart.html" aria-label="Shopping cart"><img src="../Images/IconsAndLogos/CartLogo.png" alt=""><span class="cart-count" id="cart-count">0</span></a></div>
     </div></div></header>
-    <main class="confirmation-main">
-      <h1>Order Placed!</h1><p>Order Number <strong>123456789</strong></p>
-      <section class="confirmation-details"><h2>Josiah McGee</h2><p>1234 Main St, Indianapolis, IN 46141<br>jmgee@test.com</p><h2>Purchase:</h2><div class="confirmation-item"><span>King Jo 1s</span><strong>$125.00</strong></div><div class="confirmation-totals"><p>Tax: <strong>$7.45</strong></p><p>Total: <strong>$147.45</strong></p></div></section>
+    <main class="confirmation-main" id="order-confirmation">
+      <h1 id="confirmation-heading">Order Placed!</h1>
+      <p id="confirmation-status" role="status" aria-live="polite" hidden></p>
+      <section class="confirmation-details" id="confirmation-details" hidden>
+        <h2>Purchase:</h2>
+        <div class="confirmation-items" id="confirmation-items"></div>
+        <div class="confirmation-totals">
+          <p>Subtotal: <strong id="confirmation-subtotal"></strong></p>
+          <p>Tax: <strong id="confirmation-tax"></strong></p>
+          <p>Total: <strong id="confirmation-total"></strong></p>
+        </div>
+      </section>
       <a class="primary-action" href="../html/index.html">Return Home</a>
     </main>
     <script type="module" src="../scripts/frontend/main.js"></script>

@@ -16,6 +16,7 @@
     </div></div></header>
     <main class="checkout-form-main">
       <h1>Check Out</h1>
+      <p class="search-status" id="checkout-status" role="status" aria-live="polite" hidden></p>
       <form id="checkout-form">
         <section><h2>Contact &amp; delivery</h2><label for="checkout-first-name">First Name</label><input id="checkout-first-name" autocomplete="given-name" required><label for="checkout-last-name">Last Name</label><input id="checkout-last-name" autocomplete="family-name" required><label for="checkout-email">Email Address</label><input id="checkout-email" type="email" autocomplete="email" required><label for="checkout-address">Delivery Address</label><input id="checkout-address" autocomplete="street-address" required><label class="check-label"><input type="checkbox">Save Address</label></section>
         <section><h2>Payment details</h2><label for="card-number">Card Number</label><input id="card-number" inputmode="numeric" autocomplete="cc-number" required><label for="expiry-date">Expiry Date</label><input id="expiry-date" autocomplete="cc-exp" placeholder="MM / YY" required><label for="security-code">Security Code</label><input id="security-code" inputmode="numeric" autocomplete="cc-csc" required><label class="check-label"><input type="checkbox">Save Card Information</label></section>

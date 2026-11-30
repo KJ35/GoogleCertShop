@@ -11,6 +11,7 @@ A responsive storefront project for KJ's Shop, built around the Google Cert-Shop
 - `public/html/search.html` searches product names across the catalog.
 - `public/html/product.html` displays product details and lets shoppers select a quantity to add to the cart.
 - `public/html/cart.html` shows cart items, quantities, and totals. Checkout is disabled when the cart is empty.
+- Checkout saves a summary of the cart's items and totals before clearing it; the order-confirmation page displays that saved summary.
 - Sign-in, sign-up, checkout, and order-confirmation pages provide the remaining storefront screens.
 - Cart contents are stored in browser `localStorage` under `kjs-shop-cart`; the header badge updates when items are added or changed.
 - `public/css/styles.css` contains storefront styles and responsive layouts.
