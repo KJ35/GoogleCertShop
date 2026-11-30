@@ -891,6 +891,13 @@ input {
   background: var(--white);
 }
 
+.account-cart-link {
+  position: fixed;
+  top: 16px;
+  right: 24px;
+  z-index: 10;
+}
+
 .account-panel {
   width: min(460px, calc(100% - 32px));
   text-align: center;
