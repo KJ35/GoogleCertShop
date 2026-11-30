@@ -2,31 +2,45 @@
 export default class databaseReader {
   // Fetch, validate, and return products in alphabetical order.
   async loadProducts() {
-    let data;
+    let apiError;
     try {
       const response = await fetch("/api/products", {
         headers: { Accept: "application/json" }
       });
-      if (response.ok) {
-        data = await response.json();
+      if (!response.ok) {
+        throw new Error(`Product API request failed: ${response.status} ${response.statusText}`);
       }
+
+      return this.validateAndSort(await response.json(), "Product API");
     } catch (error) {
+      apiError = error;
       console.warn("Product API unavailable, loading local product data:", error);
     }
 
-    if (!data) {
+    try {
       const fallbackResponse = await fetch("/data/products.json", {
         headers: { Accept: "application/json" }
       });
       if (!fallbackResponse.ok) {
-        throw new Error(`Product API and local product data request failed: ${fallbackResponse.status} ${fallbackResponse.statusText}`);
+        throw new Error(`Local product data request failed: ${fallbackResponse.status} ${fallbackResponse.statusText}`);
       }
-      data = await fallbackResponse.json();
+      return this.validateAndSort(await fallbackResponse.json(), "Local product data");
+    } catch (fallbackError) {
+      throw new Error(
+        `Unable to load products from the API or local JSON fallback. ` +
+        `API error: ${apiError.message}. JSON fallback error: ${fallbackError.message}.`,
+        { cause: fallbackError }
+      );
     }
+  }
+
+  validateAndSort(data, source) {
     if (!data || !Array.isArray(data.products) || data.products.length === 0
       || !data.products.every(product => this.isValidProduct(product))
       || new Set(data.products.map(product => product.id)).size !== data.products.length) {
-      throw new Error("Product API must return products with unique IDs and valid categories, names, prices, and images.");
+      throw new Error(
+        `${source} must return products with unique IDs and valid categories, names, prices, and images.`
+      );
     }
 
     return [...data.products].sort((first, second) =>
