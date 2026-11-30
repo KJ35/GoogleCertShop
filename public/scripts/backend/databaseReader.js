@@ -34,6 +34,8 @@ export default class databaseReader {
       && product.price > 0
       && (product.sale === null || (Number.isFinite(product.sale) && product.sale >= 0 && product.sale < product.price))
       && typeof product.newRelease === "boolean"
+      && typeof product.birthDate === "string"
+      && /^\d{4}-\d{2}-\d{2}$/.test(product.birthDate)
       && typeof product.image === "string"
       && typeof product.imageAlt === "string";
   }

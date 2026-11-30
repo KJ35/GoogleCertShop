@@ -1,4 +1,6 @@
 // Creates product cards for catalog pages.
+import { isNewRelease } from "./release-status.js";
+
 export default class ProductCatalog {
   constructor() {
     this.priceFormatter = new Intl.NumberFormat("en-US", {
@@ -19,6 +21,16 @@ export default class ProductCatalog {
     card.className = "product-card";
     card.dataset.productId = product.id;
     card.dataset.search = product.name.toLowerCase();
+    card.tabIndex = 0;
+    card.setAttribute("role", "link");
+    card.setAttribute("aria-label", `View ${product.name} details`);
+    card.addEventListener("click", () => this.openProduct(product.id));
+    card.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        this.openProduct(product.id);
+      }
+    });
 
     const image = document.createElement("img");
     image.className = "product-image";
@@ -48,7 +60,7 @@ export default class ProductCatalog {
     currentPrice.textContent = this.priceFormatter.format(product.sale ?? product.price);
     price.append(currentPrice);
 
-    if (product.newRelease) {
+    if (isNewRelease(product)) {
       price.append(this.createBadge("New Release!", "product-badge-new"));
     } else if (product.sale !== null) {
       const discount = Math.round(((product.price - product.sale) / product.price) * 100);
@@ -57,6 +69,10 @@ export default class ProductCatalog {
 
     card.append(price);
     return card;
+  }
+
+  openProduct(productId) {
+    window.location.assign(new URL(`../html/product.html?id=${productId}`, document.baseURI).href);
   }
 
   // Create a badge element with the supplied label and CSS class.

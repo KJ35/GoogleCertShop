@@ -57,17 +57,16 @@ function isValidDate(value) {
     && parsedDate.toISOString().slice(0, 10) === value;
 }
 
-function isInCurrentWeek(value, currentDate = new Date()) {
+function isWithinPastMonth(value, currentDate = new Date()) {
   const productDate = Date.parse(`${value}T00:00:00.000Z`);
   const today = Date.UTC(
     currentDate.getUTCFullYear(),
     currentDate.getUTCMonth(),
     currentDate.getUTCDate()
   );
-  const daysSinceMonday = (new Date(today).getUTCDay() + 6) % 7;
-  const weekStart = today - daysSinceMonday * dayMilliseconds;
+  const oneMonthAgo = today - (30 * dayMilliseconds);
 
-  return productDate >= weekStart && productDate < weekStart + 7 * dayMilliseconds;
+  return productDate >= oneMonthAgo && productDate <= today;
 }
 
 function createWebsiteProduct(row) {
@@ -82,7 +81,7 @@ function createWebsiteProduct(row) {
     price: Number(row.price),
     sale: row.sale === null ? null : Number(row.sale),
     birthDate: row.birthDate,
-    newRelease: isInCurrentWeek(row.birthDate),
+    newRelease: isWithinPastMonth(row.birthDate),
     image: row.image,
     imageAlt: row.imageAlt
   };

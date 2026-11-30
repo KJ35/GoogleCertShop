@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>KJ's Shop | Features</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+  </head>
+  <body class="catalog-page">
+    <header class="topbar"><div class="container-fluid h-100 px-3 px-md-4"><div class="row h-100 align-items-center">
+      <div class="col-4 col-md-3"><a href="../html/index.html"><img class="brand" src="../Images/IconsAndLogos/KJsShopLogo-Horizontal.png" alt="KJ's Shop"></a></div>
+      <nav class="col-5 col-md-6 main-nav"><a href="../html/index.html">Home</a><a class="active d-none d-sm-inline" href="../html/search.html">Shop</a><a class="d-none d-sm-inline" href="../html/new-arrivals.html">New Arrivals</a><a href="../html/search.html">Search</a></nav>
+      <div class="col-3 col-md-3 actions"><a class="icon-button profile-button" href="../html/sign-in.html" aria-label="Account"><img src="../Images/IconsAndLogos/UserProfile.png" alt=""></a><a class="icon-button cart-button" href="../html/cart.html" aria-label="Shopping cart"><img src="../Images/IconsAndLogos/CartLogo.png" alt=""></a></div>
+    </div></div></header>
+    <main class="container-fluid catalog-main"><div class="row align-items-center">
+      <section class="col-12 col-lg-4 catalog-brand"><h1 class="catalog-title">Features</h1><img class="catalog-crown" src="../Images/IconsAndLogos/KJShop-Crown.png" alt="KJ's crown emblem"></section>
+      <section class="col-12 col-lg-8 catalog-content"><p class="catalog-intro">Select a product to view details.</p><p class="search-status" id="features-status" aria-live="polite">Loading products...</p><div class="product-list" id="features-products"></div></section>
+    </div></main>
+    <script type="module" src="../scripts/frontend/main.js"></script>
+  </body>
+</html>

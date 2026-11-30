@@ -2,6 +2,7 @@
 import PageController from "./page-controller.js";
 import ProductCatalog from "./product-catalog.js";
 import databaseReader from "../backend/databaseReader.js";
+import { isNewRelease } from "./release-status.js";
 
 export default class NewArrivalsPage extends PageController {
   constructor() {
@@ -23,7 +24,7 @@ export default class NewArrivalsPage extends PageController {
 
   async loadProducts() {
     const products = await this.databaseReader.loadProducts();
-    const newArrivals = products.filter(product => product.newRelease);
+    const newArrivals = products.filter(product => isNewRelease(product));
 
     this.catalog.renderProducts(newArrivals, this.productList);
     this.status.textContent = newArrivals.length === 0
