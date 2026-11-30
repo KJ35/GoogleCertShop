@@ -1,5 +1,6 @@
 export function setCategoryAttributes() {
   const pageConfig = [
+    ["all", "#shop-status", "#shop-products"],
     ["clothing", "#clothing-status", "#clothing-products"],
     ["features", "#features-status", "#features-products"],
     ["sales", "#sales-status", "#sales-products"]

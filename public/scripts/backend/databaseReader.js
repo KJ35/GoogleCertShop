@@ -2,14 +2,27 @@
 export default class databaseReader {
   // Fetch, validate, and return products in alphabetical order.
   async loadProducts() {
-    const response = await fetch("/api/products", {
-      headers: { Accept: "application/json" }
-    });
-    if (!response.ok) {
-      throw new Error(`Product API request failed: ${response.status} ${response.statusText}`);
+    let data;
+    try {
+      const response = await fetch("/api/products", {
+        headers: { Accept: "application/json" }
+      });
+      if (response.ok) {
+        data = await response.json();
+      }
+    } catch (error) {
+      console.warn("Product API unavailable, loading local product data:", error);
     }
 
-    const data = await response.json();
+    if (!data) {
+      const fallbackResponse = await fetch("/data/products.json", {
+        headers: { Accept: "application/json" }
+      });
+      if (!fallbackResponse.ok) {
+        throw new Error(`Product API and local product data request failed: ${fallbackResponse.status} ${fallbackResponse.statusText}`);
+      }
+      data = await fallbackResponse.json();
+    }
     if (!data || !Array.isArray(data.products) || data.products.length === 0
       || !data.products.every(product => this.isValidProduct(product))
       || new Set(data.products.map(product => product.id)).size !== data.products.length) {

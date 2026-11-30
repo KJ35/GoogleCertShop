@@ -25,7 +25,9 @@ export default class CategoryPage extends PageController {
     try {
       const reader = new databaseReader();
       const products = await reader.loadProducts();
-      let matching = products.filter(product => product.category === this.category);
+      let matching = this.category === "all"
+        ? products
+        : products.filter(product => product.category === this.category);
 
       if (this.featuresOnly) {
         matching = products.filter(product =>

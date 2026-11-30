@@ -1,12 +1,18 @@
 import PageController from "./page-controller.js";
 import databaseReader from "../backend/databaseReader.js";
 import { isNewRelease } from "./release-status.js";
+import Cart from "./cart.js";
 
 export default class ProductDetailPage extends PageController {
   constructor() {
     super();
     this.status = this.getRequiredElement("#product-detail-status");
     this.detail = this.getRequiredElement("#product-detail");
+    this.quantityInput = this.getRequiredElement("#product-quantity");
+    this.addButton = this.getRequiredElement("#add-to-cart");
+    this.addConfirmation = this.getRequiredElement("#add-to-cart-confirmation");
+    this.confirmationTimeout = null;
+    this.confirmationHideTimeout = null;
   }
 
   static get pageSelector() {
@@ -45,12 +51,43 @@ export default class ProductDetailPage extends PageController {
       this.status.hidden = true;
       this.detail.hidden = false;
       document.querySelector("#product-back").addEventListener("click", () => history.back());
-      document.querySelector("#add-to-cart").addEventListener("click", () => {
-        window.location.assign("../html/cart.html");
+      this.addButton.addEventListener("click", () => {
+        const quantity = Number(this.quantityInput.value);
+        if (!this.quantityInput.reportValidity() || !Number.isSafeInteger(quantity) || quantity < 1) {
+          return;
+        }
+
+        const cart = new Cart();
+        cart.add({
+          ...product,
+          price: product.sale ?? product.price
+        }, quantity);
+        this.showAddConfirmation(product.name, quantity);
       });
     } catch (error) {
       console.error("Unable to load product:", error);
       this.status.textContent = "Product could not be loaded.";
     }
+  }
+
+  showAddConfirmation(productName, quantity) {
+    const addedItem = quantity === 1 ? productName : `${quantity} × ${productName}`;
+    this.addConfirmation.textContent = `${addedItem} added to your cart.`;
+    this.addConfirmation.hidden = false;
+    this.addConfirmation.classList.remove("show");
+    requestAnimationFrame(() => this.addConfirmation.classList.add("show"));
+
+    if (this.confirmationTimeout) {
+      window.clearTimeout(this.confirmationTimeout);
+    }
+    if (this.confirmationHideTimeout) {
+      window.clearTimeout(this.confirmationHideTimeout);
+    }
+    this.confirmationTimeout = window.setTimeout(() => {
+      this.addConfirmation.classList.remove("show");
+      this.confirmationHideTimeout = window.setTimeout(() => {
+        this.addConfirmation.hidden = true;
+      }, 250);
+    }, 2600);
   }
 }
