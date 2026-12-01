@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>KJ's Shop | Account</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+  </head>
+  <body class="account-page">
+    <a class="icon-button cart-button account-cart-link" href="../html/cart.html" aria-label="Shopping cart">
+      <img src="../Images/IconsAndLogos/CartLogo.png" alt="">
+      <span class="cart-count" id="cart-count">0</span>
+    </a>
+    <main class="account-panel account-panel-wide" id="account-page">
+      <a class="account-home-link" href="../html/index.html">Back to Shop</a>
+      <h1>Your Account</h1>
+      <p class="account-demo-note">Your account is stored in the private local-development JSON database. Passwords are hashed; only masked card details are displayed, never full card numbers or CVVs.</p>
+      <p id="account-status" role="status" aria-live="polite">Loading account information...</p>
+      <section class="account-details" id="account-details" aria-label="Account information" hidden>
+        <h2 id="account-name"></h2>
+        <dl>
+          <div>
+            <dt>Email</dt>
+            <dd id="account-email"></dd>
+          </div>
+          <div>
+            <dt>Address</dt>
+            <dd id="account-address"></dd>
+          </div>
+        </dl>
+        <section class="account-management-section" aria-labelledby="account-address-heading">
+          <h3 id="account-address-heading">Update address</h3>
+          <form id="account-address-form">
+            <label for="account-address-input">Address</label>
+            <input id="account-address-input" name="address" autocomplete="street-address" maxlength="500" required>
+            <p class="account-form-status" id="account-address-status" role="status" aria-live="polite"></p>
+            <button class="account-primary" type="submit">Save Address</button>
+          </form>
+        </section>
+        <section class="account-management-section" aria-labelledby="account-cards-heading">
+          <h3 id="account-cards-heading">Cards on file</h3>
+          <p id="account-cards-empty">No cards on file.</p>
+          <ul class="account-card-list" id="account-cards" hidden></ul>
+          <form id="account-card-form">
+            <label for="account-card-brand">Card brand</label>
+            <select id="account-card-brand" name="brand" required>
+              <option value="Visa">Visa</option>
+              <option value="Mastercard">Mastercard</option>
+              <option value="American Express">American Express</option>
+              <option value="Discover">Discover</option>
+            </select>
+            <div class="account-grid">
+              <div>
+                <label for="account-card-last4">Last four digits</label>
+                <input id="account-card-last4" name="last4" type="text" inputmode="numeric" pattern="[0-9]{4}" minlength="4" maxlength="4" autocomplete="off" required>
+              </div>
+              <div>
+                <label for="account-card-expiration">Expiry (MM/YY)</label>
+                <input id="account-card-expiration" name="expiration" type="text" inputmode="numeric" pattern="(0[1-9]|1[0-2])/[0-9]{2}" minlength="5" maxlength="5" placeholder="MM/YY" autocomplete="cc-exp" required>
+              </div>
+            </div>
+            <p class="account-card-demo-note">Demo only: these masked details cannot be used to make payments. Do not enter a full card number or security code.</p>
+            <p class="account-form-status" id="account-card-status" role="status" aria-live="polite"></p>
+            <button class="account-primary" type="submit">Save Demo Card</button>
+          </form>
+        </section>
+        <section class="account-management-section" aria-labelledby="account-password-heading">
+          <h3 id="account-password-heading">Change password</h3>
+          <form id="account-password-form">
+            <label for="current-password">Current password</label>
+            <div class="password-input-wrap">
+              <input id="current-password" name="currentPassword" type="password" autocomplete="current-password" required>
+              <button class="password-toggle" type="button" aria-label="Show password" aria-pressed="false" aria-controls="current-password">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                  <path class="eye-slash" d="m3 3 18 18"></path>
+                </svg>
+              </button>
+            </div>
+            <label for="new-password">New password</label>
+            <div class="password-input-wrap">
+              <input id="new-password" name="newPassword" type="password" autocomplete="new-password" minlength="8" maxlength="256" required>
+              <button class="password-toggle" type="button" aria-label="Show password" aria-pressed="false" aria-controls="new-password">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                  <path class="eye-slash" d="m3 3 18 18"></path>
+                </svg>
+              </button>
+            </div>
+            <label for="confirm-new-password">Confirm new password</label>
+            <div class="password-input-wrap">
+              <input id="confirm-new-password" name="confirmNewPassword" type="password" autocomplete="new-password" minlength="8" maxlength="256" required>
+              <button class="password-toggle" type="button" aria-label="Show password" aria-pressed="false" aria-controls="confirm-new-password">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                  <path class="eye-slash" d="m3 3 18 18"></path>
+                </svg>
+              </button>
+            </div>
+            <p class="account-form-status" id="account-password-status" role="status" aria-live="polite"></p>
+            <button class="account-primary" type="submit">Change Password</button>
+          </form>
+        </section>
+        <button class="account-primary" id="account-sign-out" type="button">Sign Out</button>
+      </section>
+      <section id="account-empty" hidden>
+        <p>Sign in to your account or create one for local development.</p>
+        <a class="account-primary" href="../html/sign-in.html">Sign In</a>
+        <a class="account-secondary" href="../html/sign-up.html">Create Profile</a>
+      </section>
+    </main>
+    <script type="module" src="../scripts/frontend/main.js"></script>
+  </body>
+</html>

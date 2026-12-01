@@ -9,7 +9,8 @@ test("main.js initializes safely when page-specific elements are absent", async 
     querySelectorAll: () => []
   };
   globalThis.window = {
-    localStorage: { getItem: () => null, setItem() {} },
+    localStorage: { getItem: () => null, setItem() {}, removeItem() {} },
+    sessionStorage: { getItem: () => null, setItem() {}, removeItem() {} },
     addEventListener() {}
   };
   t.after(() => {

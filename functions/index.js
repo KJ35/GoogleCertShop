@@ -1,6 +1,7 @@
 const { logger } = require("firebase-functions");
 const { onRequest } = require("firebase-functions/v2/https");
 const { getProductsFromDatabase } = require("./databaseReader-pgres");
+const { createAccountsApiHandler } = require("./accountsApi");
 
 exports.productsApi = onRequest({
   region: "us-central1",
@@ -20,3 +21,9 @@ exports.productsApi = onRequest({
     response.status(500).json({ error: "Could not load products from the database." });
   }
 });
+
+exports.accountsApi = onRequest({
+  region: "us-central1",
+  maxInstances: 1,
+  concurrency: 1
+}, createAccountsApiHandler({ logger }));

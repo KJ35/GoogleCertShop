@@ -1,15 +1,39 @@
 {
   "functions": {
-    "source": "functions"
+    "source": "functions",
+    "ignore": [
+      "node_modules",
+      ".git",
+      "firebase-debug.log",
+      "firebase-debug.*.log",
+      "data/users.json",
+      "data/users.json.*.tmp"
+    ]
+  },
+  "emulators": {
+    "functions": {
+      "port": 5001
+    },
+    "hosting": {
+      "port": 5002
+    }
   },
   "hosting": {
     "public": "public",
     "ignore": [
       "firebase.json",
       "**/.*",
-      "**/node_modules/**"
+      "**/node_modules/**",
+      "**/data/users.json"
     ],
     "rewrites": [
+      {
+        "source": "/api/accounts/**",
+        "function": {
+          "functionId": "accountsApi",
+          "region": "us-central1"
+        }
+      },
       {
         "source": "/api/products",
         "function": {

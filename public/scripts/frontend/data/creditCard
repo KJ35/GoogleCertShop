@@ -1,0 +1,39 @@
+export default class CreditCard {
+    constructor(cardNumber, expirationDate, cvv) {
+        if(!isValidCardNumber(cardNumber)) {
+            throw new Error("Invalid card number. It must be a string of 16 digits.");
+        }
+        if(!isValidExpirationDate(expirationDate)) {
+            throw new Error("Invalid expiration date. It must be in the format MM/YY and not expired.");
+        }
+        if(!isValidCVV(cvv)) {
+            throw new Error("Invalid CVV. It must be a string of 3 digits.");
+        }
+        this.cardNumber = cardNumber;
+        this.expirationDate = expirationDate;
+        this.cvv = cvv;
+    }
+
+    isValid() {
+        return this.validateCardNumber() && this.validateExpirationDate() && this.validateCVV();
+    }
+
+    validateCardNumber() {
+        return typeof this.cardNumber === "string" && /^\d{16}$/.test(this.cardNumber);
+    }
+
+    validateExpirationDate() {
+        if (typeof this.expirationDate !== "string") return false;
+        const [month, year] = this.expirationDate.split("/").map(Number);
+        if (!month || !year || month < 1 || month > 12) return false;
+
+        const now = new Date();
+        const currentYear = now.getFullYear() % 100; // Get last two digits of the year
+        const currentMonth = now.getMonth() + 1; // Get current month (0-11, so add 1)
+        return year > currentYear || (year === currentYear && month >= currentMonth);
+    }
+
+    validateCVV() {
+        return typeof this.cvv === "string" && /^\d{3}$/.test(this.cvv);
+    }
+}

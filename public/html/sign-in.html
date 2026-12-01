@@ -14,15 +14,25 @@
       <span class="cart-count" id="cart-count">0</span>
     </a>
     <main class="account-panel">
-      <h1>Do you have an account?</h1>
-      <p>Sign in to continue shopping.</p>
+      <h1>Sign In</h1>
+      <p>Sign in to your local development account.</p>
       <form id="sign-in-form">
-        <label for="sign-in-email">Email</label><input id="sign-in-email" type="email" autocomplete="email" required>
-        <label for="sign-in-password">Password</label><input id="sign-in-password" type="password" autocomplete="current-password" required>
+        <label for="sign-in-email">Email</label><input id="sign-in-email" name="email" type="email" autocomplete="email" required>
+        <label for="sign-in-password">Password</label>
+        <div class="password-input-wrap">
+          <input id="sign-in-password" name="password" type="password" autocomplete="current-password" required>
+          <button class="password-toggle" type="button" aria-label="Show password" aria-pressed="false" aria-controls="sign-in-password">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+              <path class="eye-slash" d="m3 3 18 18"></path>
+            </svg>
+          </button>
+        </div>
+        <p id="sign-in-status" role="status" aria-live="polite" hidden></p>
         <button class="account-primary" type="submit">Sign In</button>
       </form>
-      <div class="account-divider"><span>or</span></div>
-      <a class="account-secondary" href="../html/sign-up.html">Sign Up Now</a>
+      <p class="account-footer">No account yet? <a href="../html/sign-up.html">Create one</a></p>
     </main>
     <script type="module" src="../scripts/frontend/main.js"></script>
   </body>

@@ -918,6 +918,98 @@ input {
   font-size: 20px;
 }
 
+.account-home-link {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: var(--pink);
+  font-weight: 700;
+}
+
+.account-demo-note { font-size: 16px !important; }
+
+.account-details {
+  margin: 24px auto;
+  border: 1px solid #d9d9d9;
+  border-radius: 12px;
+  padding: 24px;
+  text-align: left;
+}
+
+.account-details h2 {
+  margin-bottom: 20px;
+  font-family: "Anton", "Oswald", sans-serif;
+  font-size: 32px;
+  text-transform: uppercase;
+}
+
+.account-details dl { margin-bottom: 24px; }
+.account-details dt { font-weight: 700; }
+.account-details dd { margin: 0; overflow-wrap: anywhere; }
+.account-details[hidden], #account-empty[hidden] { display: none; }
+
+.account-management-section {
+  margin: 24px 0;
+  border-top: 1px solid #d9d9d9;
+  padding-top: 18px;
+}
+
+.account-management-section h3 {
+  margin-bottom: 12px;
+  font-family: "Anton", "Oswald", sans-serif;
+  font-size: 24px;
+  text-transform: uppercase;
+}
+
+.account-details .account-form-status {
+  min-height: 20px;
+  margin: 8px 0 0;
+  color: #474747;
+  font-size: 14px;
+}
+
+.account-card-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.account-card-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  border: 1px solid #d9d9d9;
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.account-card-remove {
+  border: 1px solid var(--pink);
+  border-radius: 6px;
+  padding: 6px 12px;
+  background: var(--white);
+  color: var(--black);
+  cursor: pointer;
+}
+
+.account-card-remove:hover,
+.account-card-remove:focus-visible {
+  background: var(--pink);
+  color: var(--white);
+}
+
+.account-card-demo-note {
+  margin: 8px 0;
+  color: #474747;
+  font-size: 14px;
+  text-align: left;
+}
+
+.account-card-list[hidden] { display: none; }
+
 .account-panel form,
 .checkout-form-main form { text-align: left; }
 
@@ -930,6 +1022,7 @@ input {
 }
 
 .account-panel input,
+.account-panel select,
 .checkout-form-main input {
   width: 100%;
   height: 52px;
@@ -938,6 +1031,38 @@ input {
   padding: 0 14px;
   background: #fff;
 }
+
+.password-input-wrap {
+  position: relative;
+}
+
+.password-input-wrap input {
+  padding-right: 56px;
+}
+
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  transform: translateY(-50%);
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #474747;
+  cursor: pointer;
+}
+
+.password-toggle:hover { background: #f0f0f0; }
+.password-toggle:focus-visible { outline: 2px solid var(--pink); }
+.password-toggle svg { width: 22px; height: 22px; }
+.password-toggle svg path,
+.password-toggle svg circle { fill: none; stroke: currentColor; stroke-width: 2; }
+.password-toggle .eye-slash { display: none; }
+.password-toggle[aria-pressed="true"] .eye-slash { display: block; }
 
 .account-primary { width: 100%; margin-top: 22px; }
 .account-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -1049,6 +1174,8 @@ input {
   gap: 24px;
   margin-top: 32px;
 }
+
+.checkout-options[hidden] { display: none; }
 
 .checkout-options section {
   min-height: 280px;

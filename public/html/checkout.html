@@ -14,9 +14,9 @@
       <nav class="col-5 col-md-6 main-nav"><a href="../html/index.html">Home</a><a class="d-none d-sm-inline" href="../html/shop.html">Shop</a><a class="d-none d-sm-inline" href="../html/new-arrivals.html">New Arrivals</a><a href="../html/search.html">Search</a></nav>
       <div class="col-3 col-md-3 actions"><a class="icon-button profile-button" href="../html/sign-in.html" aria-label="Account"><img src="../Images/IconsAndLogos/UserProfile.png" alt=""></a><a class="icon-button cart-button" href="../html/cart.html" aria-label="Shopping cart"><img src="../Images/IconsAndLogos/CartLogo.png" alt=""><span class="cart-count visible" id="cart-count">1</span></a></div>
     </div></div></header>
-    <main class="checkout-choice-main">
-      <header><h1>Check Out</h1><p>Choose how you'd like to check out.</p></header>
-      <div class="checkout-options">
+    <main id="checkout-choice" class="checkout-choice-main" aria-busy="true">
+      <header><h1>Check Out</h1><p id="checkout-choice-status" class="search-status" role="status" aria-live="polite">Checking your account...</p></header>
+      <div id="checkout-options" class="checkout-options" hidden>
         <section><h2>No account? No problem.</h2><p>Continue to checkout without creating an account.</p><a class="checkout-option-button" href="../html/checkout-form.html">Continue as Guest</a></section>
         <section><h2>Have an account already?</h2><p>Sign in to use your saved details.</p><a class="checkout-option-button" href="../html/sign-in.html">Sign In</a><a class="checkout-option-button" href="../html/sign-up.html">Sign Up</a></section>
       </div>

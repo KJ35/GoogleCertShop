@@ -9,12 +9,12 @@ const indexPath = fileURLToPath(new URL("../functions/index.js", import.meta.url
 
 function loadProductsHandler(loadProducts) {
   delete require.cache[indexPath];
-  let handler;
+  const handlers = [];
   const originalLoad = Module._load;
   Module._load = function (request, parent, isMain) {
     if (request === "firebase-functions") return { logger: { error() {} } };
     if (request === "firebase-functions/v2/https") {
-      return { onRequest: (options, callback) => { handler = callback; return callback; } };
+      return { onRequest: (options, callback) => { handlers.push(callback); return callback; } };
     }
     if (request === "./databaseReader-pgres") return { getProductsFromDatabase: loadProducts };
     return originalLoad.call(this, request, parent, isMain);
@@ -24,7 +24,7 @@ function loadProductsHandler(loadProducts) {
   } finally {
     Module._load = originalLoad;
   }
-  return handler;
+  return handlers[0];
 }
 
 function responseStub() {

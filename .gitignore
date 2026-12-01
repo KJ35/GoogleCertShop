@@ -66,6 +66,8 @@ node_modules/
 .env
 /functions/.secret.local
 /functions/.env*
+/functions/data/users.json
+/functions/data/users.json.*.tmp
 
 # dataconnect generated files
 .dataconnect

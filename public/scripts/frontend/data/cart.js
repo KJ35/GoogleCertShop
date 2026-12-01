@@ -1,21 +1,30 @@
+function isValidCartItem(item) {
+  return item && Number.isSafeInteger(item.id) && item.id > 0
+    && typeof item.name === "string"
+    && Number.isFinite(item.price)
+    && item.price >= 0
+    && Number.isSafeInteger(item.quantity)
+    && item.quantity > 0;
+}
+
 export default class Cart {
   constructor(storage = window.localStorage) {
     this.storage = storage;
     this.storageKey = "kjs-shop-cart";
     this.items = this.load();
+    if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
+      window.addEventListener("cartchange", event => {
+        if (event.detail?.source !== this && Array.isArray(event.detail?.items)) {
+          this.items = event.detail.items.map(item => ({ ...item }));
+        }
+      });
+    }
   }
 
   load() {
     try {
       const saved = JSON.parse(this.storage.getItem(this.storageKey));
-      return Array.isArray(saved) ? saved.filter(item =>
-        item && Number.isSafeInteger(item.id) && item.id > 0
-        && typeof item.name === "string"
-        && Number.isFinite(item.price)
-        && item.price >= 0
-        && Number.isSafeInteger(item.quantity)
-        && item.quantity > 0
-      ) : [];
+      return Array.isArray(saved) ? saved.filter(isValidCartItem) : [];
     } catch (error) {
       console.warn("Unable to load the shopping cart:", error);
       return [];
@@ -29,11 +38,25 @@ export default class Cart {
       console.warn("Unable to save the shopping cart:", error);
     }
 
-    if (typeof window !== "undefined") {
+    if (typeof window !== "undefined"
+      && typeof window.dispatchEvent === "function"
+      && typeof CustomEvent !== "undefined") {
       window.dispatchEvent(new CustomEvent("cartchange", {
-        detail: { count: this.getCount() }
+        detail: {
+          count: this.getCount(),
+          items: this.getItems(),
+          source: this
+        }
       }));
     }
+  }
+
+  replaceItems(items) {
+    if (!Array.isArray(items) || items.some(item => !isValidCartItem(item))) {
+      throw new Error("Cannot replace the cart with invalid items.");
+    }
+    this.items = items.map(item => ({ ...item }));
+    this.save();
   }
 
   add(product, quantity = 1) {

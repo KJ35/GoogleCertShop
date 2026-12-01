@@ -5,6 +5,7 @@ export default class CartPage extends PageController {
   constructor() {
     super();
     this.cart = new Cart();
+    this.status = this.getRequiredElement("#cart-status");
     this.container = this.getRequiredElement("#cart-items");
     this.emptyMessage = this.getRequiredElement("#cart-empty");
     this.subtotal = this.getRequiredElement("#cart-subtotal");
@@ -18,6 +19,14 @@ export default class CartPage extends PageController {
   }
 
   initializePage() {
+    window.addEventListener("cartchange", () => this.render());
+    window.addEventListener("accountcartsyncerror", event => {
+      this.status.textContent = event.detail.message;
+      this.status.hidden = false;
+    });
+    window.addEventListener("accountcartsyncsuccess", () => {
+      this.status.hidden = true;
+    });
     this.checkoutLink.addEventListener("click", event => {
       if (this.cart.getCount() === 0) {
         event.preventDefault();
@@ -55,7 +64,6 @@ export default class CartPage extends PageController {
       quantity.value = String(item.quantity);
       quantity.addEventListener("change", () => {
         this.cart.setQuantity(item.id, Number(quantity.value));
-        this.render();
       });
 
       const remove = document.createElement("button");
@@ -64,7 +72,6 @@ export default class CartPage extends PageController {
       remove.textContent = "Remove";
       remove.addEventListener("click", () => {
         this.cart.remove(item.id);
-        this.render();
       });
 
       quantityLabel.append(quantity);
