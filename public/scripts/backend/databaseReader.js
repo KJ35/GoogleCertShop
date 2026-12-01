@@ -4,7 +4,7 @@ export default class databaseReader {
   async loadProducts() {
     let apiError;
     try {
-      const response = await fetch("/api/products", {
+      const response = await fetch("../api/products", {
         headers: { Accept: "application/json" }
       });
       if (!response.ok) {
@@ -18,7 +18,7 @@ export default class databaseReader {
     }
 
     try {
-      const fallbackResponse = await fetch("/data/products.json", {
+      const fallbackResponse = await fetch("../data/products.json", {
         headers: { Accept: "application/json" }
       });
       if (!fallbackResponse.ok) {

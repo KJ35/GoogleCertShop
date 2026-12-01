@@ -16,14 +16,19 @@ test("databaseReader.js validates and sorts API products alphabetically", async 
 });
 
 test("databaseReader.js falls back to local JSON when the API is unavailable", async t => {
-  installFetch(t, async url => url === "/api/products"
-    ? ({ ok: false, status: 404, statusText: "Not Found" })
-    : ({ ok: true, json: async () => ({ products }) }));
+  const requestedUrls = [];
+  installFetch(t, async url => {
+    requestedUrls.push(url);
+    return url === "../api/products"
+      ? ({ ok: false, status: 404, statusText: "Not Found" })
+      : ({ ok: true, json: async () => ({ products }) });
+  });
   assert.equal((await new DatabaseReader().loadProducts()).length, 2);
+  assert.deepEqual(requestedUrls, ["../api/products", "../data/products.json"]);
 });
 
 test("databaseReader.js falls back when the API returns an unusable product list", async t => {
-  installFetch(t, async url => url === "/api/products"
+  installFetch(t, async url => url === "../api/products"
     ? ({ ok: true, json: async () => ({ products: [] }) })
     : ({ ok: true, json: async () => ({ products }) }));
   assert.equal((await new DatabaseReader().loadProducts()).length, 2);
@@ -35,7 +40,7 @@ test("databaseReader.js rejects duplicate and invalid product data", async t => 
 });
 
 test("databaseReader.js reports errors when the API and JSON fallback both fail", async t => {
-  installFetch(t, async url => url === "/api/products"
+  installFetch(t, async url => url === "../api/products"
     ? ({ ok: false, status: 500, statusText: "Server Error" })
     : ({ ok: false, status: 404, statusText: "Not Found" }));
   await assert.rejects(new DatabaseReader().loadProducts(), /API error: Product API request failed.*JSON fallback error: Local product data request failed/);
